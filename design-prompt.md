@@ -34,11 +34,17 @@ Here is a list of the sample items and their public URLs:
 - media-video.json - https://purl.stanford.edu/bb012xz4244
 - web-archive.json https://purl.stanford.edu/bb964fx5267
 
-Ideally this editor would run client side in the browser, allowing the JSON
-structure to be modified, and then the JSON would be posted to the server for
-validation and storage. But if you think of another way of building this
-functionality so that it fits better into the argo-b3 application, that would be
-helpful.
+The editor could run client side in the browser. But if you think of another way
+of building this functionality so that it fits better into the argo-b3
+application, that would be helpful.
+
+I've made some repository clones available in this directory:
+
+- [argo-b3]: the web app that will incorporate the new editor
+- [cocina-models]: the repository that contains the OpenAPI schema for Cocina,
+  and additional documentation, and Ruby classes for working with it.
+- [dor-services-client]: argo-b3 uses the dor-services-client gem to persist the Cocina metadata.
+- [cocina_display]: a newish gem for displaying parts of the Cocina metadata
 
 Please propopse a design and plan for implementing the editor.
 

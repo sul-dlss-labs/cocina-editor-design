@@ -56,3 +56,29 @@ thanks. lets get back to your design. can you write it out to the file 'design.m
 ## Assistant
 
 Wrote the design proposal to `design.md` and this transcript to `chat-transcript.md`.
+
+## User
+
+Your open questions are good. I have updated the design document to answer them in the context of the design problem. Can you read the design document again and rewrite the design.md?
+
+## Assistant
+
+*Re-read the updated design-prompt.md, which added local clones of four related repositories: argo-b3, cocina-models, dor-services-client, and cocina_display.*
+
+*Explored all four repos in depth. Key findings:*
+- *`Sdr::Repository` service already exists in argo-b3 wrapping `Dor::Services::Client` for fetch and update*
+- *`ImportDescriptiveMetadataJob` establishes the correct workflow: validate → indexable pre-check → version open → update → version close*
+- *`ObjectPolicy#edit?` currently returns `false` — a new `edit_description?` method is needed*
+- *`Cocina::Models::ValidationError` returns errors with dot-notation field paths (e.g. `title.1.structuredValue.2`) enabling inline error display*
+- *`cocina_display` gem's concern groupings (Titles, Contributors, Notes, Forms, Subjects, Events, Languages, Access, RelatedResources) define the natural editor section structure*
+- *Lock/concurrency uses HTTP ETags; `PreconditionFailedResponse` (412) raised on stale lock*
+
+Rewrote `design.md` incorporating all findings: resolved all three open questions, added a section on reusing existing infrastructure, made the version open/close workflow explicit, and specified field-path error display via Turbo Streams.
+
+## User
+
+Can you also add conversation to the chat-transcript.md from where you added it before?
+
+## Assistant
+
+Appended this exchange to `chat-transcript.md`.

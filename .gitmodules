@@ -1,0 +1,12 @@
+[submodule "argo-b3"]
+	path = argo-b3
+	url = https://github.com/sul-dlss/argo-b3
+[submodule "dor-services-client"]
+	path = dor-services-client
+	url = https://github.com/sul-dlss/dor-services-client
+[submodule "cocina_display"]
+	path = cocina_display
+	url = https://github.com/sul-dlss/cocina_display
+[submodule "cocina-models"]
+	path = cocina-models
+	url = https://github.com/sul-dlss/cocina-models
