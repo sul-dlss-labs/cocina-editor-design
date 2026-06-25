@@ -1,0 +1,507 @@
+{
+  "cocinaVersion": "0.101.0",
+  "type": "https://cocina.sul.stanford.edu/models/book",
+  "externalIdentifier": "druid:bb190gq4046",
+  "label": "Bibliotheca medico-chirurgica et anatomico-physiologica",
+  "version": 1,
+  "access": {
+    "view": "citation-only",
+    "download": "none",
+    "controlledDigitalLending": false,
+    "copyright": "",
+    "useAndReproductionStatement": ""
+  },
+  "administrative": {
+    "hasAdminPolicy": "druid:qz011vb7561"
+  },
+  "description": {
+    "title": [
+      {
+        "structuredValue": [
+          {
+            "value": "Bibliotheca medico-chirurgica et anatomico-physiologica",
+            "type": "main title"
+          },
+          {
+            "value": "alphabetisches Verzeichniss der medizinischen, chirurgischen, geburtshülflichen, anatomischen und physiologischen Bücher, welche vom Jahre 1750 bis zu Ende des Jahres 1867 in Deutschland erschienen sind",
+            "type": "subtitle"
+          }
+        ],
+        "status": "primary"
+      }
+    ],
+    "contributor": [
+      {
+        "name": [
+          {
+            "structuredValue": [
+              {
+                "value": "Engelmann, Wilhelm",
+                "type": "name"
+              },
+              {
+                "value": "1808-1878",
+                "type": "life dates"
+              }
+            ]
+          }
+        ],
+        "type": "person",
+        "status": "primary"
+      },
+      {
+        "name": [
+          {
+            "structuredValue": [
+              {
+                "value": "Enslin, Theodor Christian Friedrich",
+                "type": "name"
+              },
+              {
+                "value": "1787-1851",
+                "type": "life dates"
+              }
+            ]
+          }
+        ],
+        "type": "person"
+      }
+    ],
+    "event": [
+      {
+        "location": [
+          {
+            "code": "gw",
+            "source": {
+              "code": "marccountry"
+            }
+          }
+        ],
+        "note": [
+          {
+            "value": "monographic",
+            "type": "issuance",
+            "source": {
+              "value": "MODS issuance terms"
+            }
+          }
+        ]
+      },
+      {
+        "date": [
+          {
+            "value": "1868",
+            "type": "publication"
+          }
+        ],
+        "contributor": [
+          {
+            "name": [
+              {
+                "value": "W. Engelmann"
+              }
+            ],
+            "type": "organization",
+            "role": [
+              {
+                "value": "publisher",
+                "code": "pbl",
+                "uri": "http://id.loc.gov/vocabulary/relators/pbl",
+                "source": {
+                  "code": "marcrelator",
+                  "uri": "http://id.loc.gov/vocabulary/relators/"
+                }
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "value": "Leipzig"
+          }
+        ]
+      }
+    ],
+    "form": [
+      {
+        "value": "bibliography",
+        "type": "genre",
+        "source": {
+          "code": "marcgt"
+        }
+      },
+      {
+        "value": "Bibliographies",
+        "type": "genre"
+      },
+      {
+        "value": "Historical Works",
+        "type": "genre"
+      },
+      {
+        "value": "Reference Materials",
+        "type": "genre"
+      },
+      {
+        "value": "Books",
+        "type": "genre"
+      },
+      {
+        "value": "Subset, Scanned 2006",
+        "type": "genre"
+      },
+      {
+        "value": "text",
+        "type": "resource type",
+        "source": {
+          "value": "MODS resource types"
+        }
+      },
+      {
+        "value": "electronic",
+        "type": "form",
+        "source": {
+          "code": "marcform"
+        }
+      },
+      {
+        "value": "print/digital",
+        "type": "form",
+        "source": {
+          "code": "gmd"
+        }
+      },
+      {
+        "value": "350 pages ; 23 cm",
+        "type": "extent"
+      }
+    ],
+    "language": [
+      {
+        "code": "ger",
+        "source": {
+          "code": "iso639-2b"
+        }
+      }
+    ],
+    "note": [
+      {
+        "value": "hrsg. von Wilhelm Engelmann ; mit einem vollständigen Materien-Register.",
+        "type": "statement of responsibility"
+      },
+      {
+        "value": "Supplement-Heft, enthaltend die Literatur vom Jahre 1848 bis Ende des Jahres 1867."
+      }
+    ],
+    "identifier": [
+      {
+        "value": "07020012 rev",
+        "type": "LCCN",
+        "source": {
+          "code": "lccn"
+        }
+      },
+      {
+        "value": "2146672",
+        "type": "OCLC"
+      }
+    ],
+    "subject": [
+      {
+        "value": "Medicine",
+        "type": "topic",
+        "source": {
+          "code": "mesh"
+        }
+      },
+      {
+        "value": "Publishing",
+        "type": "topic",
+        "source": {
+          "code": "mesh"
+        }
+      },
+      {
+        "value": "1848-1867",
+        "type": "topic",
+        "source": {
+          "code": "csh"
+        }
+      },
+      {
+        "value": "Germany",
+        "type": "place"
+      }
+    ],
+    "adminMetadata": {
+      "event": [
+        {
+          "type": "creation",
+          "date": [
+            {
+              "value": "980209",
+              "encoding": {
+                "code": "marc"
+              }
+            }
+          ]
+        },
+        {
+          "type": "modification",
+          "date": [
+            {
+              "value": "20230809003555.0",
+              "encoding": {
+                "code": "iso8601"
+              }
+            }
+          ]
+        }
+      ],
+      "note": [
+        {
+          "value": "Converted from MARCXML to MODS version 3.7 using\n\t\t\t\tMARC21slim2MODS3-7_SDR_v2-7.xsl (SUL 3.7 version 2.7 20220901; LC Revision 1.140\n\t\t\t\t20200717)",
+          "type": "record origin"
+        }
+      ],
+      "identifier": [
+        {
+          "value": "L134601",
+          "type": "FOLIO"
+        }
+      ]
+    },
+    "purl": "https://sul-purl-stage.stanford.edu/bb190gq4046"
+  },
+  "identification": {
+    "catalogLinks": [
+      {
+        "catalog": "folio",
+        "refresh": true,
+        "catalogRecordId": "L134601"
+      }
+    ],
+    "sourceId": "googlebooks:stanford_24502953252"
+  },
+  "structural": {
+    "contains": [
+      {
+        "type": "https://cocina.sul.stanford.edu/models/resources/file",
+        "externalIdentifier": "https://cocina.sul.stanford.edu/fileSet/bb190gq4046-202925ad-15ad-4cdf-a8d4-2170006b9509",
+        "label": "hOCR",
+        "version": 1,
+        "structural": {
+          "contains": [
+            {
+              "type": "https://cocina.sul.stanford.edu/models/file",
+              "externalIdentifier": "https://cocina.sul.stanford.edu/file/bb190gq4046-202925ad-15ad-4cdf-a8d4-2170006b9509/24502953252-gb-hocr.zip",
+              "label": "24502953252-gb-hocr.zip",
+              "filename": "24502953252-gb-hocr.zip",
+              "size": 35883940,
+              "version": 1,
+              "hasMimeType": "application/zip",
+              "sdrGeneratedText": false,
+              "correctedForAccessibility": false,
+              "hasMessageDigests": [
+                {
+                  "type": "sha1",
+                  "digest": "04b5916747cea4210acc1b068264dbdabb7a766b"
+                },
+                {
+                  "type": "md5",
+                  "digest": "3970fa5e53e0c4e3a02d56cae5bc85d1"
+                }
+              ],
+              "access": {
+                "view": "dark",
+                "download": "none",
+                "controlledDigitalLending": false
+              },
+              "administrative": {
+                "publish": false,
+                "sdrPreserve": true,
+                "shelve": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "https://cocina.sul.stanford.edu/models/resources/file",
+        "externalIdentifier": "https://cocina.sul.stanford.edu/fileSet/bb190gq4046-2a0c14f5-7d29-4042-826f-95d5aa6535de",
+        "label": "Page images",
+        "version": 1,
+        "structural": {
+          "contains": [
+            {
+              "type": "https://cocina.sul.stanford.edu/models/file",
+              "externalIdentifier": "https://cocina.sul.stanford.edu/file/bb190gq4046-2a0c14f5-7d29-4042-826f-95d5aa6535de/24502953252-gb-jp2.zip",
+              "label": "24502953252-gb-jp2.zip",
+              "filename": "24502953252-gb-jp2.zip",
+              "size": 107311309,
+              "version": 1,
+              "hasMimeType": "application/zip",
+              "sdrGeneratedText": false,
+              "correctedForAccessibility": false,
+              "hasMessageDigests": [
+                {
+                  "type": "sha1",
+                  "digest": "2f64cfb731824872a4fe9a0f47fcd069c9705d97"
+                },
+                {
+                  "type": "md5",
+                  "digest": "684374a61c9e39e7119af91c2eca1629"
+                }
+              ],
+              "access": {
+                "view": "dark",
+                "download": "none",
+                "controlledDigitalLending": false
+              },
+              "administrative": {
+                "publish": false,
+                "sdrPreserve": true,
+                "shelve": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "https://cocina.sul.stanford.edu/models/resources/file",
+        "externalIdentifier": "https://cocina.sul.stanford.edu/fileSet/bb190gq4046-b746dfcd-5d18-4ac9-a931-5011ab69489f",
+        "label": "Plain text OCR",
+        "version": 1,
+        "structural": {
+          "contains": [
+            {
+              "type": "https://cocina.sul.stanford.edu/models/file",
+              "externalIdentifier": "https://cocina.sul.stanford.edu/file/bb190gq4046-b746dfcd-5d18-4ac9-a931-5011ab69489f/24502953252-gb-txt.zip",
+              "label": "24502953252-gb-txt.zip",
+              "filename": "24502953252-gb-txt.zip",
+              "size": 1750470,
+              "version": 1,
+              "hasMimeType": "application/zip",
+              "sdrGeneratedText": false,
+              "correctedForAccessibility": false,
+              "hasMessageDigests": [
+                {
+                  "type": "sha1",
+                  "digest": "21d54f4a83d880f21210ca27b3453964b1cd1557"
+                },
+                {
+                  "type": "md5",
+                  "digest": "cba3f9b96928932f3fb055ca78bb02e4"
+                }
+              ],
+              "access": {
+                "view": "dark",
+                "download": "none",
+                "controlledDigitalLending": false
+              },
+              "administrative": {
+                "publish": false,
+                "sdrPreserve": true,
+                "shelve": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "https://cocina.sul.stanford.edu/models/resources/file",
+        "externalIdentifier": "https://cocina.sul.stanford.edu/fileSet/bb190gq4046-75d29781-2290-4d61-808b-97fe1faa4f06",
+        "label": "Google Books METS XML",
+        "version": 1,
+        "structural": {
+          "contains": [
+            {
+              "type": "https://cocina.sul.stanford.edu/models/file",
+              "externalIdentifier": "https://cocina.sul.stanford.edu/file/bb190gq4046-75d29781-2290-4d61-808b-97fe1faa4f06/STANFORD_24502953252.xml",
+              "label": "STANFORD_24502953252.xml",
+              "filename": "STANFORD_24502953252.xml",
+              "size": 624573,
+              "version": 1,
+              "hasMimeType": "application/xml",
+              "sdrGeneratedText": false,
+              "correctedForAccessibility": false,
+              "hasMessageDigests": [
+                {
+                  "type": "sha1",
+                  "digest": "f0dfa1103dece61c9e81dc74b032ab3ab5397878"
+                },
+                {
+                  "type": "md5",
+                  "digest": "bd34ab3a88645b54bc024355ebd39bd4"
+                }
+              ],
+              "access": {
+                "view": "dark",
+                "download": "none",
+                "controlledDigitalLending": false
+              },
+              "administrative": {
+                "publish": false,
+                "sdrPreserve": true,
+                "shelve": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "https://cocina.sul.stanford.edu/models/resources/file",
+        "externalIdentifier": "https://cocina.sul.stanford.edu/fileSet/bb190gq4046-fc02bd45-533e-4879-af50-473d04535969",
+        "label": "Google Books file checksums",
+        "version": 1,
+        "structural": {
+          "contains": [
+            {
+              "type": "https://cocina.sul.stanford.edu/models/file",
+              "externalIdentifier": "https://cocina.sul.stanford.edu/file/bb190gq4046-fc02bd45-533e-4879-af50-473d04535969/checksum.md5",
+              "label": "checksum.md5",
+              "filename": "checksum.md5",
+              "size": 52883,
+              "version": 1,
+              "hasMimeType": "application/octet-stream",
+              "sdrGeneratedText": false,
+              "correctedForAccessibility": false,
+              "hasMessageDigests": [
+                {
+                  "type": "sha1",
+                  "digest": "7467dc096773662bdc95473ecf8fa8c25a2179f0"
+                },
+                {
+                  "type": "md5",
+                  "digest": "fd4eb1733e9be254d6498b7a49586168"
+                }
+              ],
+              "access": {
+                "view": "dark",
+                "download": "none",
+                "controlledDigitalLending": false
+              },
+              "administrative": {
+                "publish": false,
+                "sdrPreserve": true,
+                "shelve": false
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "hasMemberOrders": [
+      {
+        "members": [],
+        "viewingDirection": "left-to-right"
+      }
+    ],
+    "isMemberOf": [
+      "druid:kd593mk1175"
+    ]
+  },
+  "created": "2025-04-15T22:45:14.000+00:00",
+  "modified": "2026-03-11T16:58:31.000+00:00",
+  "lock": "W/\"druid:bb190gq4046=2=3-gzip\""
+}

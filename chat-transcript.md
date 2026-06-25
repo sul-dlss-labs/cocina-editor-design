@@ -82,3 +82,152 @@ Can you also add conversation to the chat-transcript.md from where you added it 
 ## Assistant
 
 Appended this exchange to `chat-transcript.md`.
+
+---
+
+*The following covers Phase 1–3 implementation and subsequent refinement, which spanned several conversations.*
+
+## User
+
+Yes, lets go [start implementation].
+
+## Assistant
+
+*Explored the argo-b3 codebase in depth. Read routes, existing controllers, policies, and Stimulus controllers. Confirmed `Sdr::Repository`, `CocinaSupport.validate`, `Sdr::VersionService`, and the `ObjectPolicy` pattern.*
+
+Implemented Phase 1 (titles, notes, language) and Phase 2 (contributors, subjects) together:
+
+- Added `edit_description?` to `ObjectPolicy` (admin-only)
+- Created `DescriptionsController` with `edit` and `update` actions
+- Wired the nested route: `resource :description` under `resources :objects`
+- Built `edit.html.erb` with collapsible sections for all fields
+- Built field partials for titles, notes, language, contributors, subjects
+- Implemented `description_editor_controller.js` (add/remove array items via `<template>` cloning)
+- Wrote `build_description` in the controller to merge submitted fields into existing description, preserving unexposed fields
+- Added request spec covering edit rendering, update, version open/close, validation failure, and authorization
+
+Then implemented Phase 3 (events, form, access, relatedResource):
+
+- Built `_event_fields.html.erb`, `_form_fields.html.erb`, `_physical_location_fields.html.erb`, `_access_contact_fields.html.erb`, `_related_resource_fields.html.erb`
+- Implemented `build_event`, `build_form`, `build_related_resource`, `build_access` in the controller
+
+## User
+
+I noticed that Subjects in the editor is a JSON field?
+
+## Assistant
+
+Fixed the nil case in `_subject_fields.html.erb` — new blank items were falling through to the JSON textarea because `subject&.dig(:value).present?` returns false for nil. Added `subject.nil?` guard to the condition so new items render as a curated form.
+
+## User
+
+Is there anything that can be done to render events in the editor? [with sample JSON pasted]
+
+## Assistant
+
+*Surveyed all 11 sample objects in the `samples/` directory. Confirmed all `structuredValue` arrays are flat (depth 1) — no nested recursion in the actual data.*
+
+Extended the event curated form to handle the common publisher-contributor pattern and MARC country code locations:
+
+- Added `simple_contributor` detection: single contributor with `name[0].value` → curated
+- Added `publisher_value` field to the event form
+- Fixed multiple-location round-trip: preserves MARC country code entries by finding and updating only the value-bearing location by index
+- Stored full original event as `_original` hidden field so unexposed fields (date encoding, location codes, notes) survive round-trip
+- Fixed event type resolution: `event[:type].presence || event.dig(:date, 0, :type)` — type often lives on `date[0]` not on the event itself
+
+Debugged a Turbo Drive page-cache issue where the event type dropdown appeared broken even after the fix was deployed — resolved with a hard refresh (Cmd+Shift+R).
+
+## User
+
+I noticed that a structuredValue in the title does not display and is not editable?
+
+## Assistant
+
+*Read all sample JSON files. Confirmed flat structuredValue is universal. Read `title-structured-value.json` sample.*
+
+Added structured title support:
+
+- Three-tier logic in `_title_fields.html.erb`: flat `structuredValue` → curated form, simple `value` → single input, deeply nested → JSON textarea
+- Curated struct form renders each part as value input + type select (main title, subtitle, part number, part name, nonsorting characters), with a separate title-level type select above
+- Added `build_title` to the controller using `struct_parts` param pattern (same as subjects)
+- Updated `description_params` to permit `struct_parts` for titles
+- Added structured subject (`structuredValue`) support with the same pattern: flat LCSH compound headings render as editable part rows
+
+## User
+
+Could you add an item to the object view to edit the descriptive metadata?
+
+## Assistant
+
+*Found `show_dro_details.html.erb` and `show_collection_details.html.erb`. Confirmed route generates `edit_object_description_path(object_druid:)`.*
+
+Added an "Edit description" button to the Description table caption in both the DRO and collection detail partials. Fixed a routing error (`druid:` → `object_druid:` key) discovered when the button was clicked.
+
+## User
+
+Maybe the button could go in the menu bar next to PURL Description Preview?
+
+## Assistant
+
+*Read `TabListComponent`. Added `renders_one :action` slot to the component, rendered inside the `<ul>` as a nav item. Updated the template to render the action slot after all tabs.*
+
+Moved the "Edit description" link into the tab nav bar via the new `action` slot, using `nav-link` class to match the other tab items. Removed the button from the detail partials. Fixed the URL (was using `@druid_token`, an encoded security token — changed to `@solr_doc.druid`). Removed `ms-auto` so the link sits inline after the last tab rather than pushed to the far right.
+
+## User
+
+Is there a way to better display the complicated JSON?
+
+## Assistant
+
+- Server-side: replaced `.to_json` with `JSON.pretty_generate` in all JSON escape-hatch textareas
+- Added `json_formatter_controller.js`: auto-sizes textarea on connect, re-formats and validates JSON on blur, marks invalid JSON with `is-invalid`
+- Wired `data-controller` and `data-action` on all six raw JSON textareas
+
+## User
+
+When JSON needs to be edited directly is there a way to provide an indicator to the user why this is happening?
+
+## Assistant
+
+Added Bootstrap info callouts (`bg-info-subtle border-info-subtle`) above each raw JSON textarea explaining the specific reason:
+
+- Titles: "contains nested structured values"
+- Contributors: "has a complex name structure"
+- Subjects: "has a complex or code-only structure"
+- Events: specific reasons computed from `complex_date`, `has_parallel`, `!simple_contributor` variables, joined with `to_sentence`
+- Forms: "has a structured value"
+- Related resources: specific reasons from `simple_title` and `has_complex` conditions
+
+Also discovered `_form_fields.html.erb` and `_related_resource_fields.html.erb` were missing the indicator and pretty-printing entirely — added to both.
+
+## User
+
+Could you make sure the indicator is available on other fields? It isn't on Events at least.
+
+## Assistant
+
+Confirmed `_form_fields.html.erb` and `_related_resource_fields.html.erb` were missing the indicator, pretty-printing, and the `json-formatter` controller. Added all three to both partials.
+
+## User
+
+One thing that would be cool would be to optionally view the JSON for components in the description.
+
+## Assistant
+
+Created `_json_toggle.html.erb` — a shared partial using Bootstrap collapse with a "{ } JSON" button that reveals a read-only `<pre>` with the pretty-printed JSON for the underlying item. Added the toggle to all curated branches of all six field partials (titles, contributors, events, subjects, forms, related resources), skipping nil items (new blank additions). No new JavaScript needed — Bootstrap collapse handles the toggle.
+
+## User
+
+Could you make the Show JSON button stand out a little more? / Could the color not be red, maybe gray?
+
+## Assistant
+
+Changed the toggle to `btn btn-sm btn-light border` after discovering the app's Bootstrap theme maps `secondary` to red (overriding the expected gray of `btn-outline-secondary`).
+
+## User
+
+Can you write a summary of what you've done to implement the editor?
+
+## Assistant
+
+Wrote `implementation.md` covering: all fields implemented, key architectural decisions (`_original` round-trip field, `build_*` controller methods, event type resolution, multiple location handling, publisher contributor, `structuredValue` support), and a table of divergences from `design.md` (no Turbo Stream field-level errors, no ETag locking, standard form params instead of Stimulus JSON serialization, full `form` field instead of extent-only, actual route structure).

@@ -221,3 +221,89 @@ the offending field rather than at the top of the page.
   the cataloging system
 - `geographic` bounding box — geo items continue to use the CSV workflow
 - Expanding edit permissions beyond `sdr:administrator-role` — separate policy change
+
+## Proposal: Keeping Controlled Vocabularies in Sync with cocina-models
+
+> **Status: proposed, not yet implemented.** This section describes a problem with
+> the current MVP and a plan to address it. None of the phases below exist in the
+> codebase yet; the dropdowns remain hardcoded as described. It is recorded here
+> to guide future work.
+
+The editor renders dropdowns of controlled-vocabulary values — subject types,
+contributor types, event types, title types, and so on. In the MVP these option
+lists are **hardcoded** in the view partials (`app/views/descriptions/*`) and in
+the inline `<template>` blocks in `edit.html.erb` that the Stimulus controller
+clones when adding new items.
+
+cocina-models owns the canonical vocabulary and validates against it strictly:
+`Cocina::Models.build` runs `DescriptionTypesVisitorValidator`, which raises
+`ValidationError: Unrecognized types in description` for any type not present in
+its `description_types.yml`. Because the editor's lists are a hand-maintained
+copy, they drift from the canonical vocabulary as cocina-models evolves. The
+drift appears two ways:
+
+- **Invalid options** — a value the editor offers that no longer validates. The
+  editor offered a subject type of `temporal`, but the canonical value is `time`;
+  selecting it failed validation on save (since corrected).
+- **Missing options** — valid values the editor never offers (e.g. title type
+  `transliterated`, contributor types `event`/`family`, and roughly a dozen
+  additional event types), needlessly limiting curators.
+
+**What cocina-models exposes today.** There is no public API for the description
+vocabulary; each validator reads a YAML file directly via a private
+`YAML.load_file(...)` memoized into a class variable. Those YAML files ship with
+the gem, so they are readable on disk at the gem root at runtime (via
+`Gem.loaded_specs['cocina-models'].gem_dir`). The file the editor most cares
+about is `description_types.yml`, keyed by `title`, `title.structuredValue`,
+`contributor`, `subject`, `subject.structuredValue`, `event`, `note`, and `form`.
+Source codes live in sibling files (`name_source_codes.yml`,
+`name_title_source_codes.yml`, `location_source_codes.yml`,
+`resource_type_values.yml`, etc.).
+
+**Strongest single safeguard (proposed first step, independent of sourcing).** Add
+a round-trip validation spec: enumerate every value the editor offers and assert
+that `Cocina::Models::Description` validates with each one in its field. This
+would directly prevent the `temporal` class of bug — an offered value that fails
+`DescriptionTypesVisitorValidator` — regardless of how the dropdowns are
+produced, and would fail loudly in CI whenever cocina-models changes the
+vocabulary.
+
+**Phase 1 — Drift canary.** The round-trip spec above, plus a simpler
+"offered ⊆ canonical" assertion that reads `description_types.yml` from the gem
+directory and checks each editor list is a subset. This would protect against
+drift while the dropdowns remain hardcoded.
+
+**Phase 2 — Single source in the app.** Introduce a `DescriptionTypes` reader
+service that loads `description_types.yml` from the gem directory (memoized, as
+the validators do), exposing `DescriptionTypes.for('subject') => [{ value:, label: }]`
+keyed to match the yaml. Every dropdown would render from it — replacing the
+hardcoded `<option>` lists in `_subject_fields`, `_contributor_fields`,
+`_event_fields`, and `_title_fields`, and the inline `<template>` blocks in
+`edit.html.erb` so cloned items can't drift either. The existing
+`'selected' if stored == value` logic becomes a loop over the options.
+
+**Phase 3 — Upstream a public API.** Submit a cocina-models PR exposing a public
+reader (e.g. `Cocina::Models::DescriptionTypes.values_for('subject')`),
+refactoring the duplicated vocabulary loading the validators already do. The
+app's `DescriptionTypes` service would then consume that instead of the gem's
+internal file path, removing the private coupling.
+
+**Design decisions to resolve before implementing.**
+
+- *Curation vs. full list.* Some vocabularies are large (`event` ~24,
+  `subject.structuredValue` ~40+). The service would need a per-field allow/deny
+  config so a curated subset can be shown while still validating against the full
+  canonical set. Default to the full list; curate where it matters.
+- *Labels.* The yaml provides a `value` and a long `description`, not a UI label.
+  Today's labels are just the capitalized value (`time` → "Temporal" is the lone
+  exception). The service would humanize the value by default, with a small
+  override map for familiar cataloger wording.
+- *Caching.* Memoize at boot (class variable, as the validators do); a deploy
+  with a new gem picks up changes. No runtime invalidation needed.
+
+**Risks.** The Phase 2 file-path coupling would be private to cocina-models —
+isolate it in one service with a spec asserting the file exists and a known key
+resolves, so a restructure fails fast; Phase 3 removes the coupling entirely.
+Source codes (name, title, location, resource type) follow the same pattern, so
+the same service could later expose them, enabling a proper source picker instead
+of the free-text `lcsh`/`lcgft` inputs.
